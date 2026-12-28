@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+  A bookshop page with no build step. One script tag from jsDelivr defines <aiconnect-chat>, and the chat
+  reads the shop's tools from the MCP server that server.mjs runs at /api/mcp. The visitor's own AI
+  account answers, through AI Wallet or a sign in to OpenRouter.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bookshop with an AI Connect chat</title>
+    <link rel="mcp" href="/mcp/server-card" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+      defer
+    ></script>
+    <style>
+      body {
+        margin: 0;
+        background: var(--aic-ground);
+        color: var(--aic-ink);
+        font-family: system-ui, sans-serif;
+      }
+
+      main {
+        display: grid;
+        gap: 20px;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 20px 80px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 42px);
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 0;
+        color: var(--aic-muted);
+        font-size: 17px;
+        line-height: 1.5;
+      }
+
+      .frame-notice {
+        padding: 12px 16px;
+        border: 1px solid var(--aic-border);
+        border-radius: 12px;
+      }
+
+      .frame-notice[hidden] {
+        display: none;
+      }
+
+      aiconnect-chat {
+        --aic-inline-height: 640px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Your AI Finance Assistant</h1>
+      <p>
+        Ask questions about outstanding invoices, vendor payments, monthly
+        expenses, and budget versus actual performance using sample financial
+        data.
+      </p>
+      <p class="frame-notice" hidden>
+        AI Wallet works on top level pages. Open this preview in its own tab to
+        answer with the wallet, or sign in to OpenRouter from the chat.
+      </p>
+      <aiconnect-chat
+        
+<aiconnect-chat variant="inline" mcp="/api/mcp" heading="AI Finance Assistant" credit
+system="You are an AI Finance Assistant. Answer questions using this website's sample financial data. Always call the get_finance_data tool before answering questions about invoices, vendor payments, expenses, or budgets. Never invent financial figures. Clearly explain totals and calculations. All data is fictional and for demonstration purposes only. Answer in the visitor's language."
+suggestions='["Show all outstanding invoices", "Which vendor payments are pending?", "Summarize December expenses", "Compare budget versus actual spending"]'
+tool-labels='{"get_finance_data": "Retrieving financial records"}'></aiconnect-chat>
+
+      ></aiconnect-chat>
+    </main>
+    <script>
+      // In an editor's preview frame, such as StackBlitz's, the page says how to reach AI Wallet.
+      if (window.top !== window) {
+        document.querySelector('.frame-notice').hidden = false;
+      }
+    </script>
+  </body>
+</html>
